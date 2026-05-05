@@ -1,0 +1,351 @@
+\documentclass{article}
+\usepackage[top=3cm, bottom=3cm, outer=3cm, inner=3cm]{geometry}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{natbib}
+\usepackage{pdfpages}
+\usepackage{multirow}
+\usepackage[normalem]{ulem}
+\useunder{\uline}{\ul}{}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[table,xcdraw]{colortbl}
+
+\newcolumntype{x}[1]{>{\centering\arraybackslash\hspace{0pt}}p{#1}}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\itemEmail}{mmarquezhe@unsa.edu.pe}
+\newcommand{\itemStudent}{Marco Marquez Herrera}
+\newcommand{\itemCourse}{Física Computacional}
+\newcommand{\itemCourseCode}{20222079}
+\newcommand{\itemSemester}{VII}
+\newcommand{\itemUniversity}{Universidad Nacional de San Agustín de Arequipa}
+\newcommand{\itemFaculty}{Facultad de Ingeniería de Producción y Servicios}
+\newcommand{\itemDepartment}{Departamento Académico de Ingeniería de Sistemas e Informática}
+\newcommand{\itemSchool}{Escuela Profesional de Ingeniería de Sistemas}
+\newcommand{\itemAcademic}{2026 - A}
+\newcommand{\itemInput}{27 Abril 2026}
+\newcommand{\itemOutput}{4 Mayo 2026}
+\newcommand{\itemPracticeNumber}{01}
+\newcommand{\itemTheme}{Movimiento en una, dos y tres dimensiones}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[english,spanish]{babel}
+\usepackage[utf8]{inputenc}
+\AtBeginDocument{\selectlanguage{spanish}}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{45pt}
+\fancyhead[L]{\raisebox{-0.2\height}{\includegraphics[width=3cm]{img/logo_episunsa.png}}}
+\fancyhead[C]{\fontsize{7}{7}\selectfont \itemUniversity \\ \itemFaculty \\ \itemDepartment \\ \itemSchool \\ \textbf{\itemCourse}}
+\fancyhead[R]{\raisebox{-0.2\height}{\includegraphics[width=1.2cm]{img/logo_abet}}}
+\fancyfoot[L]{Estudiante \itemStudent}
+\fancyfoot[C]{\itemCourse}
+\fancyfoot[R]{Página \thepage}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\definecolor{codebackground}{rgb}{0.95, 0.95, 0.92}
+\definecolor{tablebackground}{rgb}{0, 0.4, 0.7}
+
+\lstset{frame=tb,
+	language=Matlab,
+	aboveskip=3mm,
+	belowskip=3mm,
+	showstringspaces=false,
+	columns=flexible,
+	basicstyle={\small\ttfamily},
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	keywordstyle=\color{blue},
+	commentstyle=\color{dkgreen},
+	stringstyle=\color{mauve},
+	breaklines=true,
+	breakatwhitespace=true,
+	tabsize=3,
+	backgroundcolor= \color{codebackground},
+}
+
+\begin{document}
+	
+	\begin{center}	
+		\fontsize{17}{17} \textbf{ Informe de Laboratorio \itemPracticeNumber} \\
+		\centerline{\textbf{\Large Tema: \itemTheme}}
+	\end{center}
+
+	\begin{flushright}
+		\begin{tabular}{|M{2.5cm}|N|}
+			\hline \rowcolor{tablebackground} \color{white} \textbf{Nota} \\ \hline \\[30pt] \hline 			
+		\end{tabular}
+	\end{flushright}	
+
+	\begin{table}[h!]
+		\centering
+		\begin{tabular}{|x{4.7cm}|x{4.8cm}|x{4.8cm}|} \hline 
+			\rowcolor{tablebackground} \color{white} \textbf{Estudiante} & \color{white}\textbf{Escuela} & \color{white}\textbf{Asignatura} \\ \hline 
+			{\itemStudent \par \itemEmail} & \itemSchool & {\itemCourse \par Semestre: \itemSemester \par Código: \itemCourseCode} \\ \hline 			
+		\end{tabular}
+	\end{table}
+
+	\section{Tarea}
+	\begin{itemize}		
+		\item Resolver problemas de cinemática en 1, 2 y 3 dimensiones utilizando métodos numéricos (Euler) en MATLAB.
+		\item Representar gráficamente vectores de posición, desplazamiento y velocidad del viento.
+		\item Evidenciar el uso de Git y GitHub para el control de versiones del código fuente.
+	\end{itemize}
+		
+	\section{Equipos, materiales y temas utilizados}
+	\begin{itemize}
+		\item Sistema Operativo: Windows 11 .
+		\item Software: \textbf{MATLAB R2025b}, Git 2.4x.x y GitHub Desktop.
+	\end{itemize}
+	
+	\section{URL de Repositorio GitHub}
+	\begin{itemize}
+		\item \url{https://github.com/MarcoXMarquez/Fisica-Computacional-Marco-Marquez/tree/main/Laboratorio01}
+	\end{itemize}
+
+    \section{Desarrollo de Ejercicios}
+
+    \subsection{1. $\vec{a}=0$, no hay aceleración}
+
+    \subsubsection{Velocidad constante en una dimensión}
+    La ecuación de movimiento es:
+    \begin{equation}
+        v_{x}=\frac{dx}{dt} \quad \text{ó} \quad v_{y}=\frac{dy}{dt} \quad \text{ó} \quad v_{z}=\frac{dz}{dt}
+    \end{equation}
+
+    \textbf{Ejercicio E1.1:} La posición inicial de una partícula se ubica en $x_{0}=-5$ m y $t_{0}=0$ con velocidad $v_{x}=3$ m/s. Después de 3 s, adquiere una velocidad $v_{x}=-2$ m/s transcurriendo 2 s más. Encuentre la posición final. Utilice $h=0.1$.
+
+\begin{lstlisting}[caption={Ejercicio 1.2}]
+clear, n=1; h=0.1; tfin=5;
+x=-5; v=3; a=0;
+pt(1)=0; px(1)=x; pv(1)=v; pa(1)=a;
+
+for t=0:h:tfin
+    if abs(t-3) < (h/2)
+        v = -2; 
+    end
+    v = v + h*a;
+    x = x + h*v;
+    n = n + 1;
+    pt(n)=t+h; px(n)=x; pv(n)=v; pa(n)=a;
+end
+
+subplot(2,2,1), plot(pt,pa); grid on; ylabel('Aceleracion (m/s^2)');
+axis padded; 
+subplot(2,2,2), plot(pt,pv); grid on; ylabel('Velocidad (m/s)');
+axis padded;
+
+subplot(2,2,3), plot(pt,px); grid on; ylabel('Posicion (m)');
+axis padded;
+
+subplot(2,2,4), plot(px,pv); grid on; ylabel('v vs x');
+axis padded;
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{img/Figure_1.png}
+    \caption{Diagramas E1.1: $a-t, v-t, x-t$ y $v-x$.}
+\end{figure}
+
+    \subsubsection{Velocidad constante en dos dimensiones}
+    Las ecuaciones de movimiento en el plano son:
+    \begin{equation}
+        \vec{r}=x\hat{i}+y\hat{j}, \quad v_{x}=\frac{dx}{dt}, \quad v_{y}=\frac{dy}{dt}
+    \end{equation}
+
+    \textbf{Ejercicio E1.2:} Una partícula parte desde $\vec{r}_i=(3\hat{i}-4\hat{j})$ m con $\vec{v}=(4\hat{i}-3\hat{j})$ m/s. Existe una velocidad del viento $\vec{v}_{v}=(-3\hat{i}+5\hat{j})$ m/s. Encuentre la posición final y el desplazamiento en $t=10$ s.
+
+\begin{lstlisting}[caption={Ejercicio 1.2}]
+clear, h=0.01; tfin=10;
+x=3; y=-4; vx=4; vy=-3;
+vvx=-3; vvy=5; 
+px(1)=x; py(1)=y;
+
+for t=0:h:tfin
+    x = x + h*vx;
+    y = y + h*vy;
+    px(end+1)=x; py(end+1)=y;
+end
+
+ri=[px(1), py(1)]; rf=[px(end), py(end)]; dr=rf-ri;
+hold on;
+quiver(0,0,ri(1),ri(2),0,'r','LineWidth',1.5,'DisplayName','r_i');
+quiver(0,0,rf(1),rf(2),0,'b','LineWidth',1.5,'DisplayName','r_f');
+quiver(ri(1),ri(2),dr(1),dr(2),0,'g','LineWidth',2,'DisplayName','\Delta r');
+quiver(px(1),py(1),vvx,vvy,0,'m--','DisplayName','V viento');
+
+grid on; 
+axis equal; 
+axis padded; 
+legend show;
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{img/Figure_2.png}
+    \caption{}
+\end{figure}
+\subsubsection{Velocidad constante en tres dimensiones}
+las ecuaciones de movimiento son
+\begin{equation}
+    \vec{r} = x\hat{i} + y\hat{j} + z\hat{k} \quad \text{y} \quad \vec{v} = \frac{dx}{dt}\hat{i} + \frac{dy}{dt}\hat{j} + \frac{dz}{dt}\hat{k}
+\end{equation}
+donde
+\begin{equation}
+    v_x = \frac{dx}{dt} \quad \text{y/o} \quad v_y = \frac{dy}{dt} \quad \text{y/o} \quad v_z = \frac{dz}{dt}
+\end{equation}
+
+\begin{enumerate}
+    \item Una partícula parte del reposo desde $\vec{r} = (3\vec{i}-4\vec{j}+5\vec{k})$ m con $\vec{v} = (-2\vec{i}+4\vec{j}+6\vec{k})$ m/s. Cuando inicia su movimiento se presenta una velocidad del viento $\vec{v}_v = (-3\vec{j}+5\vec{k})$ m/s. Encuentre su posición final y el desplazamiento cuando $t = 10$ s.
+\end{enumerate}
+Dibuje los vectores, $\vec{r}_i$, $\vec{r}_f$ y $\Delta\vec{r}$
+
+\begin{lstlisting}[caption={Ejercicio 1.3}]
+clear, h=0.1; tfin=10;
+x=3; y=-4; z=5; vx=-2; vy=4; vz=6;
+vvx=0; vvy=-3; vvz=5;
+
+px(1)=x; py(1)=y; pz(1)=z;
+for t=0:h:tfin
+    x=x+h*vx; y=y+h*vy; z=z+h*vz;
+    px(end+1)=x; py(end+1)=y; pz(end+1)=z;
+end
+
+ri=[px(1), py(1), pz(1)]; rf=[px(end), py(end), pz(end)]; dr=rf-ri;
+
+hold on;
+plot3(px, py, pz, 'k--');
+quiver3(0,0,0,ri(1),ri(2),ri(3),0,'r');
+quiver3(0,0,0,rf(1),rf(2),rf(3),0,'b');
+quiver3(ri(1),ri(2),ri(3),dr(1),dr(2),dr(3),0,'g');
+quiver3(px(1),py(1),pz(1),vvx,vvy,vvz,0,'m');
+
+grid on; 
+axis equal; 
+axis padded; 
+view(3);
+xlabel('x (m)'); ylabel('y (m)'); zlabel('z (m)');
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{img/Figure_3.png}
+    \caption{Trayectoria y vectores de posición en el espacio tridimensional[cite: 1].}
+\end{figure}
+\subsection{Caída libre $a_y = -10\hat{j}$}
+
+    \subsubsection{En una dimensión}
+    \begin{enumerate}
+        \item Una pelota se lanza con $v_y = 0.1$ m/s desde $y = 1$ m. Utilice los diagramas $a-t, v-t, y-t$ y $v-y$, para determinar:
+        \begin{enumerate}
+            \item La altura máxima.
+            \item Cuando la velocidad sea cero.
+            \item El tiempo donde llega a la altura máxima.
+            \item El tiempo donde pasa por $y = 1$.
+            \item El tiempo en que llega al suelo.
+        \end{enumerate}
+    \end{enumerate}
+
+\begin{lstlisting}[caption={Ejercicio 2.1}]
+clear, h=0.01; y=1; vy=0.1; g=-10; t=0;
+py(1)=y; pv(1)=vy; pt(1)=t; pa(1)=g; n=1;
+
+while y >= 0
+    vy = vy + h*g;
+    y = y + h*vy;
+    t = t + h;
+    n = n + 1;
+    py(n)=y; pv(n)=vy; pt(n)=t; pa(n)=g;
+end
+
+subplot(2,2,1), plot(pt,pa); grid on; ylabel('a (m/s^2)'); axis padded;
+subplot(2,2,2), plot(pt,pv); grid on; ylabel('v (m/s)'); axis padded;
+subplot(2,2,3), plot(pt,py); grid on; ylabel('y (m)'); axis padded;
+subplot(2,2,4), plot(py,pv); grid on; ylabel('v vs y'); axis padded;
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{img/Figure_4.png}
+    \caption{Trayectoria y vectores de posición en el espacio tridimensional[cite: 1].}
+\end{figure}
+    \subsubsection{En dos dimensiones. Movimiento parabólico}
+    \begin{enumerate}
+        \item Una pelota se lanza desde el suelo con una velocidad de 2 m/s con un ángulo de $30^{\circ}$ con la horizontal. Determine:
+        \begin{enumerate}
+            \item La altura máxima.
+            \item La velocidad en esa altura.
+            \item El alcance.
+            \item El tiempo en que llega al suelo.
+        \end{enumerate}
+    \end{enumerate}
+    Utilice los diagramas apropiados para resolver las preguntas.
+
+\begin{lstlisting}[caption={Ejercicio 2.2}]
+clear, h=0.01; v0=2; ang=30; g=-10;
+vx=v0*cosd(ang); vy=v0*sind(ang);
+x=0; y=0; px(1)=x; py(1)=y;
+
+while y >= 0
+    x = x + h*vx;
+    y = y + h*vy;
+    vy = vy + h*g;
+    px(end+1)=x; py(end+1)=y;
+end
+
+plot(px,py); grid on; xlabel('x (m)'); ylabel('y (m)');
+axis equal; axis padded;
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{img/Figure_5.png}
+    \caption{Trayectoria y vectores de posición en el espacio tridimensional[cite: 1].}
+\end{figure}
+    \subsubsection{En tres dimensiones. Movimiento parabólico}
+    \begin{enumerate}
+        \item Una pelota se lanza desde el suelo con $\vec{v} = (3\hat{i} + 4\hat{j} + 5\hat{k})$ m/s.
+        \begin{enumerate}
+            \item Dibuje la trayectoria y demuestre que es un parábola.
+            \item La velocidad en esa altura.
+            \item El alcance.
+            \item El tiempo en que llega al suelo.
+        \end{enumerate}
+    \end{enumerate}
+    Utilice los diagramas apropiados para resolver las preguntas.
+
+\begin{lstlisting}[caption={Ejercicio 2.3}]
+clear, h=0.01; x=0; y=0; z=0;
+vx=3; vy=4; vz=5; g=-10;
+px(1)=x; py(1)=y; pz(1)=z;
+
+while z >= 0
+    x = x + h*vx;
+    y = y + h*vy;
+    z = z + h*vz;
+    vz = vz + h*g;
+    px(end+1)=x; py(end+1)=y; pz(end+1)=z;
+end
+
+plot3(px,py,pz); grid on;
+xlabel('x'); ylabel('y'); zlabel('z');
+axis equal; axis padded; view(3);
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{img/Figure_6.png}
+    \caption{Trayectoria y vectores de posición en el espacio tridimensional[cite: 1].}
+\end{figure}
+\end{document}
